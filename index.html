@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة التداول المحلية</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>" />
+</head>
+<body>
+
+<!-- ══════════════ TOPBAR ══════════════ -->
+<header id="topbar">
+  <div class="logo">
+    <div class="logo-icon">ت</div>
+    <span>منصة التداول</span>
+  </div>
+
+  <div class="market-ticker">
+    <div class="ticker-item">
+      <span>تاسي</span>
+      <span id="tasi-val">11,823.50</span>
+      <span class="up" id="tasi-chg">+0.42%</span>
+    </div>
+    <div class="ticker-item">
+      <span>نمو</span>
+      <span id="nomu-val">1,984</span>
+      <span class="dn" id="nomu-chg">-0.18%</span>
+    </div>
+    <div class="ticker-item">
+      <span>وقت السوق</span>
+      <span id="market-time">مفتوح</span>
+    </div>
+  </div>
+
+  <div class="topbar-right">
+    <button class="btn-icon" title="الإشعارات">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+    </button>
+    <button class="btn-icon" title="الإعدادات">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+    <div class="avatar">م</div>
+  </div>
+</header>
+
+<!-- ══════════════ MAIN LAYOUT ══════════════ -->
+<div id="layout">
+
+  <!-- ── Watchlist Sidebar ── -->
+  <aside id="sidebar">
+    <div class="panel-header">
+      <span>قائمة المتابعة</span>
+      <span style="color:var(--gold);cursor:pointer">+</span>
+    </div>
+    <div id="watchlist"></div>
+  </aside>
+
+  <!-- ── Main Content ── -->
+  <main id="main">
+
+    <!-- Stock Header -->
+    <div id="stock-header">
+      <div class="stock-title">
+        <h1 id="stock-name">—</h1>
+        <p id="stock-code">رمز: —</p>
+      </div>
+      <div class="stock-price-block">
+        <div class="stock-price-big" id="big-price">—</div>
+        <div class="stock-change-row">
+          <span id="big-change">—</span>
+          <span id="big-pct">—</span>
+          <span style="color:var(--text-dim);font-size:.75rem">اليوم</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card"><label>الافتتاح</label><span id="stat-open">—</span></div>
+      <div class="stat-card"><label>الأعلى</label><span id="stat-high">—</span></div>
+      <div class="stat-card"><label>الأدنى</label><span id="stat-low">—</span></div>
+      <div class="stat-card"><label>الحجم (م)</label><span id="stat-vol">—</span></div>
+    </div>
+
+    <!-- Chart -->
+    <div id="chart-container">
+      <div class="chart-toolbar">
+        <button class="chart-period active" data-period="1D">يوم</button>
+        <button class="chart-period" data-period="1W">أسبوع</button>
+        <button class="chart-period" data-period="1M">شهر</button>
+        <button class="chart-period" data-period="3M">3 أشهر</button>
+      </div>
+      <canvas id="priceChart"></canvas>
+    </div>
+
+    <!-- Order Book -->
+    <div id="order-book-section">
+      <div class="panel-header" style="padding:0 0 10px; border:none">
+        <span>دفتر الأوامر</span>
+      </div>
+      <div class="ob-grid">
+        <div>
+          <div class="ob-col-header">
+            <span>السعر</span><span>الكمية</span><span>الإجمالي</span>
+          </div>
+          <div id="ob-buys"></div>
+        </div>
+        <div>
+          <div class="ob-col-header">
+            <span>السعر</span><span>الكمية</span><span>الإجمالي</span>
+          </div>
+          <div id="ob-sells"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── Right Panel ── -->
+  <aside id="right-panel">
+
+    <!-- Order Form -->
+    <div id="order-form">
+      <div class="panel-header" style="padding: 0 0 12px; border: none">
+        <span>تنفيذ أمر — <span id="order-stock-name" style="color:var(--gold)">—</span></span>
+      </div>
+
+      <div class="order-tabs">
+        <button id="tab-buy"  class="order-tab buy-active">شراء</button>
+        <button id="tab-sell" class="order-tab">بيع</button>
+      </div>
+
+      <div class="form-group">
+        <label>نوع الأمر</label>
+        <select class="form-input" style="cursor:pointer">
+          <option>سعر السوق</option>
+          <option>سعر محدد (Limit)</option>
+          <option>وقف الخسارة (Stop)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>الكمية (سهم)</label>
+        <div class="input-stepper">
+          <button class="step-btn" id="qty-minus">−</button>
+          <input class="form-input" id="order-qty-input" type="number" min="1" value="100" />
+          <button class="step-btn" id="qty-plus">+</button>
+        </div>
+      </div>
+
+      <div class="total-row">
+        <span>إجمالي الصفقة</span>
+        <strong id="order-total">— ر.س</strong>
+      </div>
+
+      <button class="btn-order buy" id="btn-execute">شراء</button>
+    </div>
+
+    <!-- Portfolio -->
+    <div id="portfolio">
+      <div class="panel-header" style="padding:0 0 12px; border:none; margin-bottom:10px">
+        <span>المحفظة</span>
+      </div>
+
+      <div class="portfolio-summary">
+        <div class="ps-label">إجمالي قيمة المحفظة</div>
+        <div class="ps-value" id="port-value">250,000 ر.س</div>
+        <div class="ps-row">
+          <div class="ps-sub">نقدي: <span id="port-cash">—</span></div>
+          <div class="ps-sub" id="port-pnl" style="color:var(--text-sec)">—</div>
+        </div>
+      </div>
+
+      <div class="panel-header" style="padding:0 0 10px; border:none">
+        <span>المراكز المفتوحة</span>
+      </div>
+      <div id="positions-list"></div>
+    </div>
+  </aside>
+
+</div>
+
+<!-- ══════════════ NOTIFICATIONS ══════════════ -->
+<div id="notif-container"></div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

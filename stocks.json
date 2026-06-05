@@ -1,0 +1,10 @@
+[
+  { "symbol": "أرامكو", "code": "2222", "price": 32.10, "change": 0.45, "changePct": 1.42, "volume": 4820000, "high": 32.50, "low": 31.80, "open": 31.90 },
+  { "symbol": "سابك", "code": "2010", "price": 98.60, "change": -1.20, "changePct": -1.20, "volume": 1230000, "high": 99.90, "low": 98.20, "open": 99.70 },
+  { "symbol": "الراجحي", "code": "1120", "price": 87.30, "change": 2.10, "changePct": 2.47, "volume": 2900000, "high": 88.00, "low": 85.50, "open": 85.60 },
+  { "symbol": "stc", "code": "7010", "price": 105.00, "change": -0.60, "changePct": -0.57, "volume": 980000, "high": 106.20, "low": 104.50, "open": 105.60 },
+  { "symbol": "أكوا باور", "code": "2082", "price": 67.80, "change": 1.30, "changePct": 1.96, "volume": 540000, "high": 68.20, "low": 66.90, "open": 66.90 },
+  { "symbol": "بنك الأهلي", "code": "1180", "price": 43.20, "change": 0.80, "changePct": 1.89, "volume": 3100000, "high": 43.50, "low": 42.40, "open": 42.50 },
+  { "symbol": "معادن", "code": "1211", "price": 55.70, "change": -0.90, "changePct": -1.59, "volume": 1750000, "high": 56.80, "low": 55.50, "open": 56.60 },
+  { "symbol": "زين السعودية", "code": "7030", "price": 11.84, "change": 0.12, "changePct": 1.02, "volume": 8200000, "high": 11.90, "low": 11.70, "open": 11.74 }
+]
